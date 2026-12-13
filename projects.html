@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Projects | Muhammad Hanif</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;600&family=IBM+Plex+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      try {
+        if (sessionStorage.getItem("tr") === "1") {
+          document.documentElement.classList.add("arr");
+          sessionStorage.removeItem("tr");
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="tr">
+      <span></span><span></span><span></span><span></span><span></span
+      ><span></span><span></span
+      ><svg class="lg" viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="lgS" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f4f6fa" />
+            <stop offset="1" stop-color="#7d8594" />
+          </linearGradient>
+          <linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#36d1ff" />
+            <stop offset="1" stop-color="#0a5cff" />
+          </linearGradient>
+        </defs>
+        <path
+          class="arc"
+          pathLength="1"
+          d="M37.6 136.0A72 72 0 0 1 106.3 28.3"
+          fill="none"
+          stroke="url(#lgS)"
+          stroke-width="9"
+          stroke-linecap="round"
+        />
+        <path
+          class="arc"
+          pathLength="1"
+          d="M118.6 30.5A72 72 0 0 1 87.5 170.9"
+          fill="none"
+          stroke="url(#lgB)"
+          stroke-width="9"
+          stroke-linecap="round"
+        />
+        <path
+          class="arc"
+          pathLength="1"
+          d="M73.0 166.8A72 72 0 0 1 44.8 146.3"
+          fill="none"
+          stroke="url(#lgS)"
+          stroke-width="5"
+          stroke-linecap="round"
+        />
+        <g class="lt" fill="none" stroke="url(#lgS)" stroke-width="12">
+          <path d="M58 78V122M88 78V122M58 100H88" />
+          <path
+            d="M98 122L121 78L144 122M107 108H135"
+            stroke-linejoin="miter"
+          />
+        </g>
+      </svg>
+    </div>
+    <canvas id="net" aria-hidden="true"></canvas>
+    <header class="glass" id="top">
+      <a class="brand" href="index.html" aria-label="Home"
+        ><svg class="hl" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="hS" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f4f6fa" />
+              <stop offset="1" stop-color="#7d8594" />
+            </linearGradient>
+            <linearGradient id="hB" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#36d1ff" />
+              <stop offset="1" stop-color="#0a5cff" />
+            </linearGradient>
+          </defs>
+          <path
+            class=""
+            pathLength="1"
+            d="M37.6 136.0A72 72 0 0 1 106.3 28.3"
+            fill="none"
+            stroke="url(#hS)"
+            stroke-width="9"
+            stroke-linecap="round"
+          />
+          <path
+            class=""
+            pathLength="1"
+            d="M118.6 30.5A72 72 0 0 1 87.5 170.9"
+            fill="none"
+            stroke="url(#hB)"
+            stroke-width="9"
+            stroke-linecap="round"
+          />
+          <path
+            class=""
+            pathLength="1"
+            d="M73.0 166.8A72 72 0 0 1 44.8 146.3"
+            fill="none"
+            stroke="url(#hS)"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+          <g class="lt" fill="none" stroke="url(#hS)" stroke-width="12">
+            <path d="M58 78V122M88 78V122M58 100H88" />
+            <path
+              d="M98 122L121 78L144 122M107 108H135"
+              stroke-linejoin="miter"
+            />
+          </g></svg></a
+      ><span class="ttl" data-t="My Portfolio">My Portfolio</span>
+      <nav aria-label="Main menu">
+        <a href="index.html" aria-label="Home"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" /></svg
+          ><span class="lb">Home</span></a
+        ><a href="projects.html" class="act" aria-label="Projects"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" /></svg
+          ><span class="lb">Projects</span></a
+        ><a href="about.html" aria-label="About"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" /></svg
+          ><span class="lb">About</span></a
+        ><a href="index.html#contact" aria-label="Contact"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+            />
+            <polyline points="22,6 12,13 2,6" /></svg
+          ><span class="lb">Contact</span></a
+        >
+      </nav>
+    </header>
+    <main id="m-projects">
+      <section>
+        <h2>Projects</h2>
+        <p class="lead">
+          A collection of my work. Click, scan and try it yourself.
+        </p>
+        <div class="panel" style="margin-top: 2rem">
+          <h3>Fruit Recognition System</h3>
+          <p>
+            My final year project: recognising fruit types from images using a
+            convolutional neural network (CNN), built with TensorFlow and Keras
+            and delivered through a Flask web app.
+          </p>
+          <div class="pipe">
+            <b>Fruit image</b><i></i><b>Convolution layers</b><i></i
+            ><b>Classification</b><i></i><b>Flask web app</b>
+          </div>
+          <div class="demo">
+            <div class="panel">
+              <small>Input image. Move your cursor or finger over it.</small
+              ><canvas class="px" id="src" width="24" height="24"></canvas>
+            </div>
+            <div class="panel">
+              <small
+                >Feature map (edge-detection filter). Edges appear where you
+                scan.</small
+              ><canvas class="px" id="out" width="24" height="24"></canvas>
+            </div>
+          </div>
+          <p>
+            Inside a convolution layer, a small 3×3 filter slides across the
+            image and highlights the edges and shapes that help the model tell
+            fruits apart.
+          </p>
+          <button class="btn" id="auto" type="button">Auto scan</button>
+          <ul class="tags">
+            <li>CNN</li>
+            <li>TensorFlow</li>
+            <li>Keras</li>
+            <li>Flask</li>
+          </ul>
+        </div>
+        <div class="grid" style="margin-top: 1.4rem">
+          <div class="empty">
+            <h3>Next project</h3>
+            <p>
+              Add your project title, a short description and its GitHub link
+              here.
+            </p>
+          </div>
+          <div class="empty">
+            <h3>Next project</h3>
+            <p>Add a screenshot or demo of your project here.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>Muhammad Hanif bin Adnan, Tanah Merah, Kelantan.</footer>
+    <script src="script.js"></script>
+  </body>
+</html>
