@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Projects | Muhammad Hanif</title>
+    <title>My Projects | Muhammad Hanif</title>
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
@@ -22,6 +22,11 @@
         }
       } catch (e) {}
     </script>
+    <link rel="stylesheet" href="extras.css" />
+    <link rel="stylesheet" href="projects-ui.css" />
+    <link rel="stylesheet" href="technology.css" />
+    <link rel="stylesheet" href="preferences.css" />
+    <script src="preferences.js"></script>
   </head>
   <body>
     <div id="tr">
@@ -121,93 +126,224 @@
               d="M98 122L121 78L144 122M107 108H135"
               stroke-linejoin="miter"
             />
-          </g></svg></a
-      ><span class="ttl" data-t="My Portfolio">My Portfolio</span>
+          </g></svg
+      ></a>
       <nav aria-label="Main menu">
-        <a href="index.html" aria-label="Home"
-          ><svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-            <polyline points="9 22 9 12 15 12 15 22" /></svg
-          ><span class="lb">Home</span></a
+        <a href="index.html" aria-label="Home"><span class="lb">Home</span></a
         ><a href="projects.html" class="act" aria-label="Projects"
-          ><svg viewBox="0 0 24 24" aria-hidden="true">
-            <polygon points="12 2 2 7 12 12 22 7 12 2" />
-            <polyline points="2 17 12 22 22 17" />
-            <polyline points="2 12 12 17 22 12" /></svg
           ><span class="lb">Projects</span></a
         ><a href="about.html" aria-label="About"
-          ><svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-            <circle cx="12" cy="7" r="4" /></svg
           ><span class="lb">About</span></a
         ><a href="index.html#contact" aria-label="Contact"
-          ><svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-            />
-            <polyline points="22,6 12,13 2,6" /></svg
           ><span class="lb">Contact</span></a
         >
       </nav>
     </header>
     <main id="m-projects">
       <section>
-        <h2>Projects</h2>
+        <h2>My Projects</h2>
         <p class="lead">
-          A collection of my work. Click, scan and try it yourself.
+          A collection of my work in web development, artificial intelligence
+          and interface design.
         </p>
-        <div class="panel" style="margin-top: 2rem">
-          <h3>Fruit Recognition System</h3>
-          <p>
-            My final year project: recognising fruit types from images using a
-            convolutional neural network (CNN), built with TensorFlow and Keras
-            and delivered through a Flask web app.
-          </p>
-          <div class="pipe">
-            <b>Fruit image</b><i></i><b>Convolution layers</b><i></i
-            ><b>Classification</b><i></i><b>Flask web app</b>
-          </div>
-          <div class="demo">
-            <div class="panel">
-              <small>Input image. Move your cursor or finger over it.</small
-              ><canvas class="px" id="src" width="24" height="24"></canvas>
-            </div>
-            <div class="panel">
-              <small
-                >Feature map (edge-detection filter). Edges appear where you
-                scan.</small
-              ><canvas class="px" id="out" width="24" height="24"></canvas>
-            </div>
-          </div>
-          <p>
-            Inside a convolution layer, a small 3×3 filter slides across the
-            image and highlights the edges and shapes that help the model tell
-            fruits apart.
-          </p>
-          <button class="btn" id="auto" type="button">Auto scan</button>
-          <ul class="tags">
-            <li>CNN</li>
-            <li>TensorFlow</li>
-            <li>Keras</li>
-            <li>Flask</li>
-          </ul>
+        <div class="pc-bar">
+          <span>03 PROJECTS</span><button class="pc-btn">Grid view</button
+          ><button class="pc-btn">List view</button>
         </div>
-        <div class="grid" style="margin-top: 1.4rem">
-          <div class="empty">
-            <h3>Next project</h3>
-            <p>
-              Add your project title, a short description and its GitHub link
-              here.
-            </p>
-          </div>
-          <div class="empty">
-            <h3>Next project</h3>
-            <p>Add a screenshot or demo of your project here.</p>
-          </div>
+        <div class="pc-deck">
+          <article class="pc-card proj">
+            <button
+              class="cover cover-0"
+              aria-label="Preview Fruit Recognition System screenshots"
+            >
+              <span class="mini-laptop"
+                ><img src="projects/fyp-home.jpg" alt="" /></span
+              ><span class="quick">Quick Preview</span
+              ><span class="preview-icon" aria-hidden="true">⤢</span>
+            </button>
+            <div class="pc-copy">
+              <small>01 / AI & Machine Learning</small
+              ><strong>Fruit Recognition System</strong
+              ><span
+                >Identify nine types of fruit from a photo using a CNN and
+                Flask.</span
+              >
+              <div class="stack-tags">
+                <span>Python</span><span>Flask</span><span>TensorFlow</span>
+              </div>
+              <a class="details-link" href="projects/fruit-recognition.html"
+                >Project Details →</a
+              >
+            </div>
+            <div hidden class="pc-assets">
+              <img
+                src="projects/fyp-home.jpg"
+                alt="Home page"
+                loading="lazy"
+              /><img
+                src="projects/fyp-about.jpg"
+                alt="About page: types of fruit"
+                loading="lazy"
+              /><img
+                src="projects/fyp-info.jpg"
+                alt="More information page"
+                loading="lazy"
+              /><img
+                src="projects/fyp-subscribe.jpg"
+                alt="Subscribe page"
+                loading="lazy"
+              /><img
+                src="projects/fyp-recognition.jpg"
+                alt="Recognition page: upload and recognise"
+                loading="lazy"
+              /><img
+                src="projects/fyp-architecture.jpg"
+                alt="System architecture"
+                loading="lazy"
+              /><img
+                src="projects/fyp-accuracy.jpg"
+                alt="Training and validation accuracy"
+                loading="lazy"
+              /><img
+                src="projects/fyp-dataset.jpg"
+                alt="Fruits-360 dataset on Kaggle"
+                loading="lazy"
+              />
+            </div>
+          </article>
+          <article class="pc-card proj">
+            <button
+              class="cover cover-1"
+              aria-label="Preview JobAlley screenshots"
+            >
+              <span class="mini-laptop"
+                ><img src="projects/joballey-home.jpg" alt="" /></span
+              ><span class="quick">Quick Preview</span
+              ><span class="preview-icon" aria-hidden="true">⤢</span>
+            </button>
+            <div class="pc-copy">
+              <small>02 / Web-Based Management System</small><strong>JobAlley</strong
+              ><span
+                >Connect UiTM alumni with employers through a searchable job
+                portal.</span
+              >
+              <div class="stack-tags"><span>WordPress</span></div>
+              <a class="details-link" href="projects/joballey.html"
+                >Project Details →</a
+              >
+            </div>
+            <div hidden class="pc-assets">
+              <img
+                src="projects/joballey-home.jpg"
+                alt="Home page"
+                loading="lazy"
+              /><img
+                src="projects/joballey-jobs.jpg"
+                alt="Browse jobs and featured jobs"
+                loading="lazy"
+              /><img
+                src="projects/joballey-about.jpg"
+                alt="About page"
+                loading="lazy"
+              /><img
+                src="projects/joballey-contact.jpg"
+                alt="Contact page"
+                loading="lazy"
+              /><img
+                src="projects/joballey-register.jpg"
+                alt="Employer registration"
+                loading="lazy"
+              /><img
+                src="projects/joballey-search.jpg"
+                alt="Job search and filters"
+                loading="lazy"
+              /><img
+                src="projects/joballey-postjob-1.jpg"
+                alt="Post a job form: details"
+                loading="lazy"
+              /><img
+                src="projects/joballey-postjob-2.jpg"
+                alt="Post a job form: company and logo"
+                loading="lazy"
+              /><img
+                src="projects/joballey-preview.jpg"
+                alt="Job preview before submitting"
+                loading="lazy"
+              /><img
+                src="projects/joballey-admin.jpg"
+                alt="Admin approval list"
+                loading="lazy"
+              /><img
+                src="projects/joballey-context.jpg"
+                alt="Context diagram"
+                loading="lazy"
+              /><img
+                src="projects/joballey-dfd.jpg"
+                alt="Data flow diagram"
+                loading="lazy"
+              /><img
+                src="projects/joballey-erd.jpg"
+                alt="Entity relationship diagram"
+                loading="lazy"
+              />
+            </div>
+          </article>
+          <article class="pc-card proj">
+            <button
+              class="cover cover-2"
+              aria-label="Preview NutriVision screenshots"
+            >
+              <img class="mini-iphone" src="projects/nv-home.jpg" alt="" /><img
+                class="mini-iphone"
+                src="projects/nv-scan.jpg"
+                alt=""
+              /><img
+                class="mini-iphone"
+                src="projects/nv-stats.jpg"
+                alt=""
+              /><span class="quick">Quick Preview</span
+              ><span class="preview-icon" aria-hidden="true">⤢</span>
+            </button>
+            <div class="pc-copy">
+              <small>03 / Mobile App Development</small><strong>NutriVision</strong
+              ><span
+                >Scan a meal and track nutrition goals in an iOS
+                prototype.</span
+              >
+              <div class="stack-tags"><span>Figma</span><span>iOS</span></div>
+              <a class="details-link" href="projects/nutrivision.html"
+                >Project Details →</a
+              >
+            </div>
+            <div hidden class="pc-assets">
+              <img src="projects/nv-home.jpg" alt="Home" loading="lazy" /><img
+                src="projects/nv-scan.jpg"
+                alt="Food scanner"
+                loading="lazy"
+              /><img
+                src="projects/nv-stats.jpg"
+                alt="Progress"
+                loading="lazy"
+              /><img
+                src="projects/nv-profile.jpg"
+                alt="Profile"
+                loading="lazy"
+              />
+            </div>
+          </article>
         </div>
       </section>
     </main>
-    <footer>Muhammad Hanif bin Adnan, Tanah Merah, Kelantan.</footer>
+    <footer>
+      <div>
+        © 2026 Muhammad Hanif bin Adnan<br /><small
+          >Designed and built in Malaysia.</small
+        >
+      </div>
+      <button class="top-link" type="button">Back to Top ↑</button>
+    </footer>
     <script src="script.js"></script>
+    <script src="extras.js"></script>
+    <script src="projects-ui.js"></script>
   </body>
 </html>

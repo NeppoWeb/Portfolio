@@ -1,0 +1,70 @@
+#skp .chip,
+.xp .tools > span,
+.proj .chip.tech .tc {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 13px 7px 7px;
+  border-radius: 14px;
+  line-height: 1.35;
+  font-size: 15px;
+}
+.proj .chip.tech .tc {
+  border: 1px solid var(--line);
+  background: #121744;
+  max-width: 100%;
+}
+#skp .tech-mark,
+.xp .tools .tech-mark,
+.proj .chip.tech .lg {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  padding: 7px;
+  border: none;
+  border-radius: 10px;
+  box-shadow: none;
+  background: #080c2e;
+  color: var(--cyan);
+  color: color-mix(in srgb, var(--brand, var(--c, var(--cyan))) 70%, white);
+}
+#skp .tech-mark svg,
+.xp .tools .tech-mark svg,
+.proj .chip.tech .lg svg {
+  width: 26px;
+  height: 26px;
+  filter: none;
+}
+.proj .chip.tech .lg svg:not(.st) {
+  fill: currentColor;
+}
+.proj .chip.tech .lg svg.st {
+  stroke: currentColor;
+  fill: none;
+}
+.proj .chip.tech .tc .nm {
+  max-width: none;
+  opacity: 1;
+  margin: 0;
+  white-space: normal;
+  overflow: visible;
+}
+.proj .chip.tech .tc::after {
+  content: "→";
+  color: var(--cyan);
+  font-size: 17px;
+}
+.proj .chip.tech .tc:hover {
+  background: #18275a;
+  color: var(--cyan);
+}
+#skp .chip:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--line);
+}
+.proj .chip.tech {
+  max-width: 100%;
+}

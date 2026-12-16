@@ -22,7 +22,13 @@
         }
       } catch (e) {}
     </script>
-  </head>
+    <link rel="stylesheet" href="extras.css" />
+    <link rel="stylesheet" href="about-ui.css" />
+    <link rel="stylesheet" href="technology.css" />
+    <link rel="stylesheet" href="preferences.css" />
+    <script src="preferences.js"></script>
+  <link rel="stylesheet" href="experience.css">
+</head>
   <body>
     <div id="tr">
       <span></span><span></span><span></span><span></span><span></span
@@ -121,42 +127,131 @@
               d="M98 122L121 78L144 122M107 108H135"
               stroke-linejoin="miter"
             />
-          </g></svg></a
-      ><span class="ttl" data-t="My Portfolio">My Portfolio</span>
+          </g></svg
+      ></a>
       <nav aria-label="Main menu">
-        <a href="index.html" aria-label="Home"
-          ><svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-            <polyline points="9 22 9 12 15 12 15 22" /></svg
-          ><span class="lb">Home</span></a
+        <a href="index.html" aria-label="Home"><span class="lb">Home</span></a
         ><a href="projects.html" aria-label="Projects"
-          ><svg viewBox="0 0 24 24" aria-hidden="true">
-            <polygon points="12 2 2 7 12 12 22 7 12 2" />
-            <polyline points="2 17 12 22 22 17" />
-            <polyline points="2 12 12 17 22 12" /></svg
           ><span class="lb">Projects</span></a
         ><a href="about.html" class="act" aria-label="About"
-          ><svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-            <circle cx="12" cy="7" r="4" /></svg
           ><span class="lb">About</span></a
         ><a href="index.html#contact" aria-label="Contact"
-          ><svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-            />
-            <polyline points="22,6 12,13 2,6" /></svg
           ><span class="lb">Contact</span></a
         >
       </nav>
     </header>
     <main id="m-about">
       <section>
-        <h2>About me</h2>
-        <p class="lead">
-          I’m Muhammad Hanif bin Adnan, a Computer Science graduate from Tanah
-          Merah, Kelantan.
-        </p>
+        <div class="about-top">
+          <div>
+            <h2>About me</h2>
+            <p class="lead">
+              I'm Muhammad Hanif bin Adnan, a Computer Science graduate from
+              UiTM Shah Alam with a passion for web development, intuitive
+              interface design, and technology-driven problem-solving.
+            </p>
+            <p class="lead">
+              I enjoy transforming ideas into functional, responsive, and
+              user-friendly digital experiences by combining creativity with
+              technical knowledge. With a foundation in software development,
+              UI/UX design, and application testing, I am eager to contribute to
+              meaningful projects, embrace new technologies, and grow as a
+              developer who builds solutions that make a real difference.
+            </p>
+          </div>
+          <div class="flip" id="flip">
+            <div class="flip-in">
+              <div class="flip-f">
+                <svg class="mark" viewBox="0 0 200 200" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="fS" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#f4f6fa" />
+                      <stop offset="1" stop-color="#7d8594" />
+                    </linearGradient>
+                    <linearGradient id="fB" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#36d1ff" />
+                      <stop offset="1" stop-color="#0a5cff" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M37.6 136.0A72 72 0 0 1 106.3 28.3"
+                    fill="none"
+                    stroke="url(#fS)"
+                    stroke-width="9"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M118.6 30.5A72 72 0 0 1 87.5 170.9"
+                    fill="none"
+                    stroke="url(#fB)"
+                    stroke-width="9"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M73.0 166.8A72 72 0 0 1 44.8 146.3"
+                    fill="none"
+                    stroke="url(#fS)"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                  />
+                  <g fill="none" stroke="url(#fS)" stroke-width="12">
+                    <path d="M58 78V122M88 78V122M58 100H88" />
+                    <path
+                      d="M98 122L121 78L144 122M107 108H135"
+                      stroke-linejoin="miter"
+                    />
+                  </g>
+                </svg>
+                <p>Who’s behind this portfolio?</p>
+                <button class="flip-btn" type="button" aria-pressed="false">
+                  <svg class="lk" viewBox="0 0 24 24" aria-hidden="true">
+                    <g class="lk-c">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </g>
+                    <g class="lk-o">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+                    </g></svg
+                  ><span>Press to reveal</span>
+                </button>
+              </div>
+              <div class="flip-b" aria-hidden="true">
+                <img
+                  src="images/hanif.jpg"
+                  alt="Portrait of Muhammad Hanif bin Adnan"
+                  width="175"
+                  height="202"
+                />
+                <div class="flip-cap">
+                  <b>Muhammad Hanif</b
+                  ><small>Bachelor of Computer Science (Hons.)</small>
+                </div>
+                <button
+                  class="flip-back"
+                  type="button"
+                  aria-label="Flip the card back"
+                  tabindex="-1"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="1 4 1 10 7 10" />
+                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
         <h3 class="sh">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <polyline points="16 18 22 12 16 6" />
@@ -168,15 +263,18 @@
             <button
               type="button"
               role="tab"
-              id="tab-testing"
-              data-k="testing"
+              id="tab-web"
+              data-k="web"
               aria-selected="true"
               tabindex="0"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                <polyline points="22 4 12 14.01 9 11.01" /></svg
-              ><span>Testing</span></button
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path
+                  d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                /></svg
+              ><span>Web Development</span></button
             ><button
               type="button"
               role="tab"
@@ -188,7 +286,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <polyline points="16 18 22 12 16 6" />
                 <polyline points="8 6 2 12 8 18" /></svg
-              ><span>Programming</span></button
+              ><span>Programming Languages</span></button
             ><button
               type="button"
               role="tab"
@@ -201,22 +299,32 @@
                 <ellipse cx="12" cy="5" rx="9" ry="3" />
                 <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
                 <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" /></svg
-              ><span>Databases</span></button
+              ><span>Databases &amp; Backend</span></button
             ><button
               type="button"
               role="tab"
-              id="tab-web"
-              data-k="web"
+              id="tab-design"
+              data-k="design"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"
+                /></svg
+              ><span>UI/UX &amp; Design</span></button
+            ><button
+              type="button"
+              role="tab"
+              id="tab-testing"
+              data-k="testing"
               aria-selected="false"
               tabindex="-1"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="2" y1="12" x2="22" y2="12" />
-                <path
-                  d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
-                /></svg
-              ><span>Web & Integration</span></button
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" /></svg
+              ><span>Testing &amp; Debugging</span></button
             ><button
               type="button"
               role="tab"
@@ -229,7 +337,7 @@
                 <path
                   d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
                 /></svg
-              ><span>Tools</span></button
+              ><span>Development Tools</span></button
             ><button
               type="button"
               role="tab"
@@ -241,7 +349,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
                 <polyline points="17 6 23 6 23 12" /></svg
-              ><span>Keen to learn</span>
+              ><span>Learning Interests</span>
             </button>
           </div>
           <div
@@ -251,15 +359,14 @@
             aria-live="polite"
           ></div>
         </div>
-        <h3 class="sh">
+        <h3 class="sh" id="journey">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
             <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg
           >Experience
         </h3>
-        <div class="acc open">
-          <button class="acc-h" type="button" aria-expanded="true">
-            <span class="ico"
+        <article class="acc xp">
+<header><span class="ico"
               ><svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
                 <line x1="7" y1="2" x2="7" y2="22" />
@@ -269,72 +376,65 @@
                 <line x1="2" y1="17" x2="7" y2="17" />
                 <line x1="17" y1="17" x2="22" y2="17" />
                 <line x1="17" y1="7" x2="22" y2="7" /></svg></span
-            ><span class="t"
-              ><b
-                >Research Data Management &amp; Graphic Designer (Internship)</b
-              ><small
-                >Research, Industrial Linkage, Community &amp; Alumni, UiTM
-                Machang, Kelantan</small
-              ></span
-            ><span class="dt">March 2024 – June 2024</span
-            ><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </button>
-          <div class="acc-b">
-            <div>
-              <ul class="bl">
-                <li>
-                  Managed and maintained research data for undergraduate and
-                  Master’s students using Microsoft Excel.
-                </li>
-                <li>
-                  Produced event video montages with Adobe Premiere Pro and
-                  After Effects, and designed official event posters, including
-                  award ceremony materials.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="acc">
-          <button class="acc-h" type="button" aria-expanded="false">
-            <span class="ico"
+            ><div><small>INTERNSHIP</small><h4>Research Data Management &amp; Graphic Design</h4></div><span class="when">Mar 2024 – Jun 2024</span></header>
+<p class="org">Research, Industrial Linkage, Community &amp; Alumni · UiTM Machang, Kelantan</p>
+<div class="tools"><span>Excel</span><span>Google Sheets</span><span>Illustrator</span><span>Photoshop</span><span>Premiere Pro</span><span>After Effects</span><span>Canva</span></div>
+<p>I helped research coordinators track ethics applications and created visual materials for UiTM Kelantan events.</p>
+<h5>Key contributions</h5>
+<ul class="bl"><li>Built a Google Sheets tracker for submissions and review decisions.</li><li>Organized research records by project title, student name and matriculation number.</li><li>Designed official posters and edited event montages.</li></ul>
+<div class="actions"><button type="button" class="expand" aria-expanded="false" aria-controls="role0">View full responsibilities ↓</button></div>
+<div hidden id="role0"><section><h5><span aria-hidden="true">01</span>Data Management &amp; Research Administration</h5><ul class="bl">
+                <li>Managed and maintained structured undergraduate and postgraduate research datasets using Microsoft Excel to support organized and accessible research administration.</li>
+                <li>Developed a centralized application tracking solution using Google Sheets to streamline research ethics submission monitoring, application review statuses, and student record management.</li>
+                <li>Structured and organized student datasets to facilitate efficient data filtering, searching, and retrieval based on Final Year Project (FYP) titles, student names, and matriculation numbers.</li>
+              </ul></section><section><h5><span aria-hidden="true">02</span>Digital Workflow &amp; Documentation</h5><ul class="bl">
+                <li>Supported Research Ethics Committee (REC) and Branch Ethics Review Committee (BERC) operations through systematic digital record management, research documentation, and application status monitoring.</li>
+              </ul></section><section><h5><span aria-hidden="true">03</span>Graphic Design &amp; Institutional Branding</h5><ul class="bl">
+                <li>Designed official UiTM Kelantan posters and visual communication materials for institutional award ceremonies, academic programmes, research workshops, and departmental events using Adobe Illustrator and Adobe Photoshop.</li>
+                <li>Created scalable vector graphics, logos, and digital promotional assets by applying visual hierarchy, typography, color theory, and layout composition principles.</li>
+                <li>Refined and enhanced existing graphic designs to maintain institutional branding consistency, information accuracy, visual quality, and professional presentation.</li>
+              </ul></section><section><h5><span aria-hidden="true">04</span>Multimedia Production &amp; Motion Graphics</h5><ul class="bl">
+                <li>Produced official event video montages using Adobe Premiere Pro, Adobe After Effects, and Canva, integrating motion graphics, animations, visual transitions, and audio synchronization to deliver engaging multimedia content.</li>
+              </ul></section><section><h5><span aria-hidden="true">05</span>Cross-functional Collaboration &amp; Event Coordination</h5><ul class="bl">
+                <li>Collaborated with lecturers, department coordinators, and administrative staff to translate organizational requirements into creative visual and multimedia deliverables.</li>
+                <li>Contributed to the planning and coordination of departmental events, academic programmes, and promotional initiatives within the Research, Industrial Linkage &amp; Alumni Division (PJIA), strengthening teamwork, communication, and organizational skills.</li>
+              </ul></section><button type="button" class="less">Collapse responsibilities ↑</button></div>
+</article>
+<article class="acc xp">
+<header><span class="ico"
               ><svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
                 <line x1="3" y1="9" x2="21" y2="9" />
                 <line x1="9" y1="21" x2="9" y2="9" /></svg></span
-            ><span class="t"
-              ><b>Web Designer (Internship)</b
-              ><small
-                >Research, Industrial Linkage, Community &amp; Alumni, UiTM
-                Machang, Kelantan</small
-              ></span
-            ><span class="dt">Sept 2021 – Feb 2022</span
-            ><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </button>
-          <div class="acc-b">
-            <div>
-              <ul class="bl">
-                <li>
-                  Developed JobAlley, a web-based job portal connecting UiTM
-                  Kelantan alumni with employment opportunities.
-                </li>
-                <li>
-                  Improved access to job information through structured job
-                  listings and intuitive navigation.
-                </li>
-                <li>
-                  Volunteered at a Batik Event (Grand Renai Hotel), handling
-                  customer service and sales.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <h3 class="sh">
+            ><div><small>INTERNSHIP</small><h4>Web Designer</h4></div><span class="when">Sep 2021 – Feb 2022</span></header>
+<p class="org">Research, Industrial Linkage, Community &amp; Alumni · UiTM Machang, Kelantan</p>
+<div class="tools"><span>WordPress</span><span>PHP</span><span>MySQL</span><span>XAMPP</span><span>Apache</span></div>
+<p>I developed JobAlley, a recruitment portal where employers can post vacancies for UiTM alumni.</p>
+<h5>Key contributions</h5>
+<ul class="bl"><li>Built registration screens, employer dashboards and job previews.</li><li>Designed the database schema and mapped how data moves through the portal.</li><li>Tested the application and fixed functional issues.</li></ul>
+<div class="actions"><button type="button" class="expand" aria-expanded="false" aria-controls="role1">View full responsibilities ↓</button></div>
+<div hidden id="role1"><section><h5><span aria-hidden="true">01</span>Web Application Development</h5><ul class="bl">
+                <li>Developed and enhanced <strong>JobAlley</strong>, a database-driven recruitment portal designed to bridge the gap between UiTM alumni and potential employers using WordPress, PHP, and MySQL.</li>
+                <li>Configured a local development environment using XAMPP, Apache, PHP, and MySQL to support application development, integration, and testing.</li>
+                <li>Built user-facing interfaces for account registration, authentication, employer dashboards, job listings, and vacancy submission.</li>
+                <li>Developed job submission interfaces featuring listing previews and administrator approval workflows to support structured vacancy management.</li>
+              </ul></section><section><h5><span aria-hidden="true">02</span>Database Design &amp; Backend Functionality</h5><ul class="bl">
+                <li>Designed relational database schemas to organize and manage alumni profiles, employer information, and job vacancy records.</li>
+                <li>Designed CRUD operations (Create, Read, Update, Delete) and administrative controls to support efficient user account and job listing management.</li>
+              </ul></section><section><h5><span aria-hidden="true">03</span>System Analysis &amp; Software Engineering</h5><ul class="bl">
+                <li>Produced Entity Relationship Diagrams (ERD), Data Flow Diagrams (DFD), and context diagrams to visualize system architecture, database relationships, and information flow.</li>
+                <li>Conducted requirements analysis, feasibility studies, and project scheduling in accordance with the Software Development Life Cycle (SDLC).</li>
+                <li>Gathered stakeholder feedback and translated business requirements into actionable system improvements.</li>
+              </ul></section><section><h5><span aria-hidden="true">04</span>Software Testing &amp; Quality Assurance</h5><ul class="bl">
+                <li>Performed software testing and debugging to identify functional defects, troubleshoot application issues, and improve overall system reliability.</li>
+              </ul></section><section><h5><span aria-hidden="true">05</span>Stakeholder Engagement &amp; Organizational Involvement</h5><ul class="bl">
+                <li>Represented the Research, Industrial Linkage &amp; Alumni Division (PJIA) at ReIACT Day 2021, gaining exposure to professional networking and stakeholder engagement.</li>
+                <li>Volunteered at Kelantan Exchange 2021 at Grand Renai Hotel, supporting Batik Kemuning product promotion, customer engagement, and sales operations while strengthening communication and interpersonal skills.</li>
+              </ul></section><button type="button" class="less">Collapse responsibilities ↑</button></div>
+</article>
+
+
+<h3 class="sh">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg
@@ -342,13 +442,8 @@
         </h3>
         <div class="acc open">
           <button class="acc-h" type="button" aria-expanded="true">
-            <span class="ico"
-              ><svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                <path
-                  d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"
-                /></svg></span
-            ><span class="t"
+            <img class="uitm-logo" src="images/uitm.png" width="520" height="220" alt="">
+            <span class="t"
               ><b>Bachelor of Computer Science (Hons.)</b
               ><small>Universiti Teknologi MARA (UiTM) Shah Alam</small></span
             ><span class="dt">March 2022 – July 2024</span
@@ -374,6 +469,105 @@
                 <li class="chip" style="--i: 8">Computer Security</li>
                 <li class="chip" style="--i: 9">Business Data Analytics</li>
               </ul>
+            </div>
+          </div>
+        </div>
+        <h3 class="sh" id="certificates">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="7" />
+            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" /></svg
+          >Certificates
+        </h3>
+        <p class="hint">Click a certificate to open it.</p>
+        <div class="certs">
+          <div class="acc">
+            <button class="acc-h" type="button" aria-expanded="false">
+              <span class="ico google-logo" aria-hidden="true"></span
+              ><span class="t"
+                ><b>Google AI Professional Certificate</b
+                ><small>Google, offered through Coursera</small></span
+              ><span class="dt">Dec 14, 2026</span
+              ><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="acc-b">
+              <div>
+                <img
+                  class="certimg"
+                  src="certificates/B9KAY8M6AA6G.jpg"
+                  alt="Google AI Professional Certificate — Google, Coursera"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="acc">
+            <button class="acc-h" type="button" aria-expanded="false">
+              <span class="ico google-logo" aria-hidden="true"></span
+              ><span class="t"
+                ><b>AI for App Building</b
+                ><small>Google, offered through Coursera</small></span
+              ><span class="dt">Dec 14, 2026</span
+              ><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="acc-b">
+              <div>
+                <img
+                  class="certimg"
+                  src="certificates/JQHQW1BOJ18G.jpg"
+                  alt="AI for App Building — Google, Coursera"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="acc">
+            <button class="acc-h" type="button" aria-expanded="false">
+              <span class="ico google-logo" aria-hidden="true"></span
+              ><span class="t"
+                ><b>AI for App Deployment</b
+                ><small>Google, offered through Coursera</small></span
+              ><span class="dt">Dec 14, 2026</span
+              ><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="acc-b">
+              <div>
+                <img
+                  class="certimg"
+                  src="certificates/0A8E7NP55UZ8.jpg"
+                  alt="AI for App Deployment — Google, Coursera"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="acc">
+            <button class="acc-h" type="button" aria-expanded="false">
+              <span class="ico ibm-logo" aria-hidden="true"></span
+              ><span class="t"
+                ><b
+                  >Data Science Foundations: Tools, Careers &amp; Real-World
+                  Applications</b
+                ><small>IBM, offered through Coursera</small></span
+              ><span class="dt">Dec 8, 2026</span
+              ><svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="acc-b">
+              <div>
+                <img
+                  class="certimg"
+                  src="certificates/ibm-data-science-foundations.jpg"
+                  alt="IBM Data Science Foundations course certificate, Coursera"
+                  loading="lazy"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -455,7 +649,17 @@
         </div>
       </section>
     </main>
-    <footer>Muhammad Hanif bin Adnan, Tanah Merah, Kelantan.</footer>
+    <footer>
+      <div>
+        © 2026 Muhammad Hanif bin Adnan<br /><small
+          >Designed and built in Malaysia.</small
+        >
+      </div>
+      <button class="top-link" type="button">Back to Top ↑</button>
+    </footer>
     <script src="script.js"></script>
-  </body>
+    <script src="extras.js"></script>
+    <script src="about-ui.js"></script>
+  <script src="experience.js"></script>
+</body>
 </html>
