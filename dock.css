@@ -1,0 +1,143 @@
+/* Reserve space for the floating menu so it does not cover the footer. */
+html { --clearance:calc(108px + env(safe-area-inset-bottom));scroll-padding-bottom:var(--clearance) }
+body { padding-top:4.6rem }
+body footer { padding-bottom:var(--clearance) }
+#hero { padding-bottom:var(--clearance);row-gap:1rem }
+body header.glass {
+  position:fixed;inset:0;display:block;margin:0;padding:0;width:auto;
+  border:0;border-radius:0;box-shadow:none;background:transparent!important;
+  backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none
+}
+header.glass > * {pointer-events:auto}
+/* Position the logo and sound control at opposite corners. */
+header.glass .brand,header.glass>.sound-toggle {
+  position:absolute;top:calc(env(safe-area-inset-top) + 16px);
+  background:#090f32ed;border:1px solid #91bfff40;
+  box-shadow:0 6px 24px #02051d55;border-radius:50%
+}
+header.glass .brand {left:clamp(14px,3vw,46px);width:62px;height:62px;justify-content:center}
+.brand .hl {width:100%;height:100%}
+.brand .ha-ring {transform-origin:100px 100px}
+.brand:is(:hover,:focus-visible) .hl {transform:scale(1.07);filter:drop-shadow(0 0 7px #458bff98)}
+.brand:active .hl {transform:scale(.92)}
+header.glass>.sound-toggle {right:clamp(14px,3vw,46px);height:46px;width:46px;top:calc(env(safe-area-inset-top) + 24px)}
+header.glass>.sound-toggle:is(:hover,[aria-pressed=true]) {color:var(--cyan);border-color:var(--cyan)}
+/* Centre the floating navigation bar near the bottom on phones. */
+header.glass nav {
+  position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:5px;transform:translateX(-50%);
+  padding:8px;width:max-content;max-width:calc(100vw - 16px);
+  border-radius:32px;border:1px solid #86baff54;
+  background:linear-gradient(155deg,#263469bb,#0a1136e8 65%),#060a205c;
+  backdrop-filter:blur(20px) saturate(155%);-webkit-backdrop-filter:blur(20px) saturate(155%);
+  box-shadow:0 14px 46px #01042091,0 0 30px #287bff1a,inset 0 1px 0 #ffffff24;
+  transition:padding .25s,bottom .25s;
+}
+header.glass nav.compact:not(:hover,:focus-within){padding-block:5px;bottom:calc(12px + env(safe-area-inset-bottom))}
+/* Give each navigation item a comfortable click area. */
+header.glass nav>a,header.glass nav .preferences-toggle {
+  position:relative;display:flex;align-items:center;justify-content:center;
+  width:auto;min-width:48px;min-height:48px;gap:0;padding:0 13px;
+  color:#d6defc;border:none;border-radius:24px;font:500 15px/1.25 "IBM Plex Sans",system-ui,sans-serif;
+  transition:background .22s,color .22s,box-shadow .22s
+}
+header.glass nav>a svg,header.glass .preferences-toggle svg {width:22px;height:22px;transition:transform .23s}
+/* Expand the text label of the active page. */
+header.glass nav>a .lb {
+  display:block;max-width:0;margin:0;overflow:hidden;opacity:0;white-space:nowrap;
+  transition:max-width .25s cubic-bezier(.22,1,.36,1),opacity .2s,margin .3s
+}
+header.glass nav>a.act .lb {max-width:6em;margin:0 5px 0 9px;opacity:1}
+header.glass nav>a.act,header.glass nav .preferences-toggle[aria-expanded=true]{
+  background:linear-gradient(120deg,color-mix(in srgb,var(--cyan) 22%,transparent),#236aee30);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cyan) 46%,transparent),0 0 18px #31dfff15;
+  color:var(--cyan)
+}
+header.glass .nav-actions {border-left:1px solid #afc8ff40;padding-left:6px;margin-left:3px}
+/* Show the name of an inactive link when hovered or focused. */
+header.glass nav>a:not(.act)::after {
+  content:attr(aria-label);position:absolute;bottom:calc(100% + 17px);left:50%;
+  transform:translate(-50%,5px);opacity:0;pointer-events:none;
+  background:#101938;color:var(--ice);border:1px solid var(--line);
+  padding:6px 11px;border-radius:10px;font-size:13px;transition:.2s
+}
+@media(hover:hover){
+  header.glass nav>a:not(.act):hover::after {opacity:1;transform:translate(-50%,0)}
+  header.glass nav>a:hover svg,header.glass .preferences-toggle:hover svg{transform:translateY(-3px)}
+  header.glass nav>a:not(.act):hover{color:var(--cyan);background:#b7ceff12}
+}
+header.glass nav>a:focus-visible::after{opacity:1}
+header.glass :focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/* Position the Settings panel above the mobile menu. */
+header.glass #prefs{top:auto;bottom:calc(100% + 14px);right:50%;transform:translateX(50%);max-height:calc(100dvh - 130px - env(safe-area-inset-bottom));overflow:auto}
+#prefs .nav-terminal{width:100%;border-radius:10px;min-height:44px}
+body .launch {display:none}
+html.contrast header.glass nav {background:#010321;border-color:white}
+/* Fit the navigation controls onto narrow screens. */
+@media(max-width:530px){
+  header.glass .brand {width:50px;height:50px;top:calc(env(safe-area-inset-top) + 10px)}
+  header.glass>.sound-toggle {top:calc(env(safe-area-inset-top) + 13px);width:44px;height:44px}
+  header.glass nav {gap:2px;padding:6px;bottom:calc(14px + env(safe-area-inset-bottom))}
+  header.glass nav>a,header.glass nav .preferences-toggle{min-width:44px;min-height:44px;padding:0 10px;font-size:14px}
+  header.glass .nav-actions{padding-left:3px;margin-left:1px}
+  header.glass nav>a.act .lb{margin:0 2px 0 6px}
+}
+@media(max-width:345px){
+  header.glass nav{gap:0;padding:4px}
+  header.glass nav>a {padding:0 8px}
+}
+/* Respect the reduced motion preference. */
+@media(prefers-reduced-motion:reduce){header.glass *{transition:none!important}}
+html.reduced header.glass *{transition:none!important}
+@media(min-width:681px) and (max-height:700px){
+  #hero {padding-top:12px}
+  #hero #shape {max-width: min(100%,44vh)}
+}
+
+/* Desktop dock and monogram */
+/* Move navigation to the top on screens at least 681 pixels wide. */
+@media (min-width:681px) {
+  html {scroll-padding-top:calc(100px + env(safe-area-inset-top));scroll-padding-bottom:16px}
+  body {padding-top:calc(96px + env(safe-area-inset-top))}
+  #hero {min-height:calc(100svh - 96px);padding-bottom:2rem}
+  body footer {padding-bottom:3rem}
+  header.glass nav,header.glass nav.compact:not(:hover,:focus-within) {
+    top:calc(14px + env(safe-area-inset-top));bottom:auto;
+    transition:padding .25s,top .25s
+  }
+  header.glass nav.compact:not(:hover,:focus-within){top:calc(8px + env(safe-area-inset-top))}
+  header.glass nav>a:not(.act)::after {bottom:auto;top:calc(100% + 17px)}
+  header.glass #prefs {top:calc(100% + 14px);bottom:auto}
+}
+/* Fade the background behind the desktop header. */
+@media (min-width:681px) {
+  #intro-about,#featured {scroll-margin-top:0}
+  header.glass::before {
+    content:"";position:absolute;inset:0 0 auto;height:108px;
+    background:linear-gradient(var(--void),color-mix(in srgb,var(--void) 82%,transparent) 55%,transparent);
+    pointer-events:none;
+  }
+}
+/* Rotate the ring around the centre of the flip card logo. */
+.flip-f .ha-ring{transform-origin:100px 100px}
+header.glass .brand:is(:hover,:focus-visible,:active) .hl{transform:none}
+/* Slide the highlight behind the active navigation item. */
+header.glass nav.has-pill>a.act{background:transparent;box-shadow:none}
+header.glass nav .active-pill{
+ position:absolute;left:0;top:50%;translate:0 -50%;border-radius:28px;pointer-events:none;z-index:-1;
+ background:linear-gradient(120deg,color-mix(in srgb,var(--cyan) 22%,transparent),#236aee30);
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cyan) 46%,transparent),0 0 18px #31dfff15
+}
+header.glass nav .active-pill.ready{transition:transform .25s ease,width .22s ease}
+header.glass nav .preferences-toggle{width:48px;padding:0;overflow:visible}
+/* Label the Settings and sound icons on hover or keyboard focus. */
+header.glass :is(.preferences-toggle,.sound-toggle)::after{
+ content:attr(aria-label);position:absolute;top:calc(100% + 15px);right:0;white-space:nowrap;
+ padding:7px 11px;color:var(--ice);font:13px system-ui;background:#101938;border:1px solid var(--line);
+ border-radius:10px;opacity:0;transition:opacity .22s;pointer-events:none
+}
+header.glass .sound-toggle:not([aria-expanded=true]):focus-visible::after{opacity:1}
+@media(hover:hover){header.glass .sound-toggle:not([aria-expanded=true]):hover::after{opacity:1}}
+@media(max-width:680px){header.glass nav .preferences-toggle::after{top:auto;bottom:calc(100% + 16px)}}
+@media(max-width:530px){header.glass nav .preferences-toggle{width:44px}}
+@media(max-width:345px){header.glass nav>a.act .lb{font-size:12px;margin-inline:4px 0}}

@@ -1,0 +1,479 @@
+/* Set the typography for the terminal and device controls. */
+.launch,
+.exit-orbit,
+.console button,
+.device-toggle {
+  font: 500 14px/1.4 system-ui;
+  color: var(--cyan);
+  background: #10143f;
+  border: 1px solid #42628b;
+  border-radius: 9px;
+  padding: 0.55rem 0.85rem;
+  cursor: pointer;
+}
+.launch,
+.exit-orbit {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: 18px;
+  z-index: 38;
+  border-radius: 24px;
+  box-shadow: 0 4px 22px #02051dbb;
+  min-height: 44px;
+  font: 600 14px monospace;
+  border-color: var(--cyan);
+}
+footer {
+  padding-bottom: 5rem;
+}
+.console {
+  width: min(94vw, 590px);
+  background: linear-gradient(135deg, #131844, #060923);
+  border: 1px solid #43789b;
+  border-radius: 18px;
+  color: var(--ice);
+  padding: 0;
+  box-shadow: 0 24px 100px #0009;
+  font: 15px/1.65 monospace;
+  max-height: 90dvh;
+}
+.console::backdrop {
+  background: #030420ba;
+  backdrop-filter: blur(6px);
+}
+html.cc .console,
+html.cc .console * {
+  cursor: auto !important;
+}
+html.cc .console :is(a, button) {
+  cursor: pointer !important;
+}
+.console header,
+.console form,
+.shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 14px 18px;
+  color: var(--cyan);
+}
+/* Lay out the terminal header, output and command input. */
+.console header {
+  justify-content: space-between;
+  letter-spacing: 0.14em;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.console header button {
+  font-size: 20px;
+  line-height: 1;
+}
+.output {
+  height: clamp(130px, 32dvh, 280px);
+  overflow: auto;
+  padding: 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.output a {
+  display: block;
+}
+.prompt {
+  color: var(--plasma);
+  margin-top: 12px;
+}
+.shortcuts {
+  flex-wrap: wrap;
+}
+.shortcuts button {
+  font: 13px monospace;
+  padding: 7px 10px;
+}
+.console form {
+  background: #050822;
+  border-top: 1px solid var(--line);
+  white-space: nowrap;
+}
+.console input {
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  color: white;
+  font: 16px monospace;
+  border: none;
+  padding: 6px;
+}
+:is(.console button, .launch, .device-toggle, .exit-orbit):hover {
+  color: #070925;
+  background: var(--cyan);
+}
+/* Leave room for the header when jumping to the timeline or skills. */
+#journey,
+#skills {
+  scroll-margin-top: 100px;
+}
+
+/* Draw timeline lines and markers beside each milestone. */
+.milestone {
+  margin-left: 26px !important;
+  position: relative;
+  overflow: visible !important;
+}
+.milestone::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: -1px;
+  bottom: -1.1rem;
+  width: 2px;
+  background: linear-gradient(var(--cyan), #7041bd);
+}
+.milestone::after {
+  content: "";
+  position: absolute;
+  top: 32px;
+  left: -27px;
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  background: var(--void);
+  border: 2px solid var(--cyan);
+}
+.milestone.open::after {
+  background: var(--cyan);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--cyan) 65%, transparent);
+}
+.milestone:not(:has(+ .milestone))::before {
+  bottom: auto;
+  height: 38px;
+}
+/* Switch the project preview between a flat display and a laptop frame. */
+.mount {
+  min-width: 0;
+  text-align: center;
+  perspective: 1100px;
+}
+.device {
+  transform-style: preserve-3d;
+  transition: transform 0.35s;
+  position: relative;
+  text-align: left;
+}
+.laptop .device {
+  transform: rotateX(-6deg) rotateY(var(--turn, -11deg)) scale(0.89);
+  background: #090c23;
+  border: 6px solid #232943;
+  outline: 2px solid #8396be;
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 18px 50px #0c85cc2c;
+}
+.laptop .ui-stage {
+  border-radius: 6px;
+}
+.laptop .device::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 6px);
+  left: -5%;
+  width: 110%;
+  height: 30%;
+  background: linear-gradient(90deg, #657391, #cfddf0 40%, #8593ad);
+  border-bottom: 6px solid #455473;
+  border-radius: 2px 2px 12px 12px;
+  transform-origin: top;
+  transform: rotateX(72deg);
+  pointer-events: none;
+}
+.device-toggle {
+  margin: 14px auto 0;
+}
+.laptop .device-toggle {
+  margin-top: 34px;
+}
+/* Change the pointer hint over interactive items. */
+#cr i::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1px solid transparent;
+  border-top-color: var(--cyan);
+  border-bottom-color: var(--plasma);
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+.cc-hot #cr i::after {
+  transform: rotate(90deg);
+}
+/* Display the star field and exit button in orbit mode. */
+.starfield,
+.exit-orbit {
+  display: none;
+}
+.orbit .starfield {
+  display: block;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 32;
+  background: radial-gradient(ellipse at 80% 5%, #ce35ff33, transparent 60%);
+}
+.orbit .exit-orbit {
+  display: block;
+}
+.orbit .launch {
+  display: none;
+}
+.starfield i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  box-shadow: 0 0 9px 2px color-mix(in srgb, var(--cyan) 65%, transparent);
+  border-radius: 50%;
+  animation: drift 5s infinite alternate;
+}
+.starfield i:nth-child(3n) {
+  box-shadow: 0 0 10px 3px color-mix(in srgb, var(--plasma) 65%, transparent);
+}
+@keyframes drift {
+  from {
+    transform: translateY(5vh) scale(0.4);
+    opacity: 0.2;
+  }
+  to {
+    transform: translateY(-6vh);
+    opacity: 0.95;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .starfield i {
+    animation: none;
+  }
+  .device,
+  #cr i::after {
+    transition: none;
+  }
+}
+
+/* Page changes and navigation */
+/* Only the content moves. The navigation and network stay in place. */
+#tr { display:none }
+@view-transition { navigation:auto; }
+html[data-travel] main {view-transition-name: page-content}
+html[data-travel]::view-transition-group(root),
+html[data-travel]::view-transition-group(page-content){animation:none}
+html[data-travel]::view-transition-old(root){display:none}
+html[data-travel]::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html[data-travel]::view-transition-old(page-content),
+html[data-travel]::view-transition-new(page-content){
+  mix-blend-mode:normal;
+  transform-origin:50% 32vh;
+}
+html[data-travel]::view-transition-old(page-content){
+  animation:depart 150ms ease-in both;
+}
+html[data-travel]::view-transition-new(page-content){
+  animation:arrive 300ms cubic-bezier(.22,1,.36,1) 55ms both;
+}
+html[data-travel=next]{--exit-x:-24px;--enter-x:24px}
+html[data-travel=prev]{--exit-x:24px;--enter-x:-24px}
+html[data-travel=open]{--exit-scale:.97;--enter-scale:.95}
+html[data-travel=close]{--exit-scale:1.04;--enter-scale:1.025}
+@keyframes depart {
+  to {opacity:0;transform:translateX(var(--exit-x,0px)) scale(var(--exit-scale,.98))}
+}
+@keyframes arrive {
+  from {opacity:0;transform:translateX(var(--enter-x,0px)) scale(var(--enter-scale,.985))}
+  to {opacity:1;transform:none}
+}
+@media(max-width:680px){
+  html[data-travel]{--exit-x:0px;--enter-x:0px;--exit-scale:1;--enter-scale:1}
+  html[data-travel]::view-transition-new(page-content){animation-duration:200ms}
+}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+/* Switch the speaker icon between muted and enabled states. */
+.sound-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--ice);
+  background: #121846;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  margin-left: 4px;
+  flex: none;
+  cursor: pointer;
+}
+.sound-toggle svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sound-toggle[aria-pressed="true"],
+.sound-toggle:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+.sound-toggle[aria-pressed="true"] .muted,
+.sound-toggle[aria-pressed="false"] .waves {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Stable header layout */
+header.glass {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  padding: 7px 12px;
+  background: rgba(11, 15, 51, 0.95);
+  border: 1px solid #30375e;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow: visible;
+}
+/* Arrange the logo, navigation links and settings controls. */
+.glass .brand {
+  justify-self: start;
+}
+.glass nav {
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.glass nav a {
+  min-height: 40px;
+  padding: 0 16px;
+  justify-content: center;
+  box-shadow: none;
+}
+.glass nav a .lb {
+  display: inline;
+  max-width: none;
+  opacity: 1;
+  margin: 0;
+  transition: none;
+}
+.glass nav a:hover {
+  background: #1a2350;
+  color: var(--cyan);
+  box-shadow: none;
+}
+.glass nav a.act {
+  background: var(--cyan);
+  color: var(--void);
+  box-shadow: none;
+}
+.nav-actions {
+  justify-self: end;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.nav-actions .sound-toggle {
+  margin: 0;
+  background: transparent;
+  border-color: transparent;
+}
+.nav-actions button:hover,
+.nav-actions button[aria-expanded="true"] {
+  background: #1a2350;
+  color: var(--cyan);
+}
+#prefs {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: min(275px, 94vw);
+  background: #0d133c;
+  padding: 16px 19px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 32px #0005;
+}
+#prefs strong {
+  display: block;
+  color: var(--cyan);
+  margin-bottom: 6px;
+}
+#prefs label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: 12px;
+  cursor: pointer;
+}
+#prefs input {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--cyan);
+}
+html.no-network #net,
+html.no-cursor #cr,
+html.no-cursor #cd {
+  display: none;
+}
+html.cc.no-cursor,
+html.cc.no-cursor * {
+  cursor: auto !important;
+}
+html.cc.no-cursor :is(a, button, input[type="checkbox"], label),
+html.cc.no-cursor :is(a, button, label) * {
+  cursor: pointer !important;
+}
+/* Adapt header controls to smaller screens. */
+@media (max-width: 700px) {
+  header.glass {
+    grid-template-columns: auto 1fr auto;
+    width: calc(100% - 16px);
+    padding: 6px 9px;
+    gap: 3px;
+  }
+  .glass nav a {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 530px) {
+  header.glass {
+    grid-template-columns: 1fr auto;
+    border-radius: 20px;
+    top: calc(0.45rem + env(safe-area-inset-top, 0px));
+  }
+  .glass nav {
+    grid-row: 2;
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+  }
+  .glass nav a {
+    padding: 0 2px;
+    font-size: clamp(12px, 3.7vw, 14px);
+  }
+  body {
+    padding-top: 7rem;
+  }
+  #skills,
+  #journey,
+  .milestone,
+  .pc-detail,
+  .pc-bar,
+  #contact {
+    scroll-margin-top: 120px;
+  }
+}

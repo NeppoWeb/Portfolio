@@ -1,0 +1,496 @@
+/* Style the startup controls and the link back to the top. */
+#boot {
+  transition:
+    opacity 0.24s,
+    visibility 0.24s;
+}
+#boot .bk,
+.top-link,
+#prefs button {
+  padding: 0.62rem 1rem;
+  border-radius: 12px;
+  background: #0c173a;
+  color: var(--cyan);
+  border: 1px solid var(--line);
+  font: 500 14px/1.5 system-ui;
+  cursor: pointer;
+  opacity: 1;
+}
+#boot .bk {
+  margin-top: 0.8rem;
+  border-color: var(--cyan);
+}
+#boot .bk:hover,
+.top-link:hover,
+#prefs button:hover {
+  background: var(--cyan);
+  color: #08102b;
+}
+/* Show a check mark once the email address has been copied. */
+#copy-email .tick,
+#copy-email.done svg:first-child {
+  display: none;
+}
+#copy-email.done .tick {
+  display: block;
+}
+.invite {
+  color: #cbd4f3;
+  max-width: 48ch;
+  margin: 1rem auto;
+}
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  padding: 2rem max(5%, calc((100% - 1080px) / 2));
+  font-size: 0.94rem;
+}
+footer small {
+  font-size: 0.88rem;
+}
+/* Style the preference controls and terminal shortcut. */
+#prefs {
+  max-height: calc(100dvh - 132px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#prefs button {
+  width: 100%;
+  margin-top: 10px;
+}
+#prefs label:has(:disabled) {
+  opacity: 0.63;
+}
+.nav-terminal {
+  font: 600 16px monospace;
+}
+.launch {
+  display: none;
+}
+@media (min-width: 1360px) {
+  .launch {
+    display: block;
+    min-width: 44px;
+    padding: 0 12px;
+  }
+  .launch:is(:hover, :focus-visible)::after {
+    content: " Terminal";
+  }
+}
+.hide-terminal .launch,
+.reading .launch {
+  display: none;
+}
+@media (max-width: 600px) and (min-width: 531px) {
+  .glass nav a {
+    padding: 0 6px;
+  }
+}
+.console .shortcuts {
+  max-height: 24dvh;
+  overflow: auto;
+}
+/* Animate falling characters for the optional terminal effect. */
+.matrix-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 35;
+  pointer-events: none;
+}
+.matrix-layer span {
+  position: absolute;
+  writing-mode: vertical-rl;
+  top: -60vh;
+  font: 16px/1 monospace;
+  letter-spacing: 5px;
+  color: #68ffbd;
+  text-shadow: 0 0 6px #00dc9b;
+  animation: raincode 4.4s linear both;
+}
+@keyframes raincode {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(170vh);
+  }
+}
+#certificates {
+  scroll-margin-top: 125px;
+}
+.cert-category {
+  margin: 1.5rem 0 0.8rem;
+  font: 600 1.1rem system-ui;
+  color: var(--cyan);
+}
+.featured-credential .cert-tile {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(185px, 34%) 1fr;
+  gap: clamp(16px, 4vw, 48px);
+  align-items: center;
+  padding: clamp(14px, 2vw, 24px);
+  border-color: #5288ac;
+}
+.award-copy {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+.award-copy .cert-line {
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.award-copy strong {
+  font:
+    600 clamp(18px, 2.3vw, 28px)/1.35 Unbounded,
+    system-ui;
+}
+.view-award {
+  color: var(--cyan);
+}
+.cert-controls[hidden] {
+  display: none;
+}
+.cert-category + .hint {
+  margin: 0 0 1rem;
+}
+@media (max-width: 600px) {
+  .featured-credential .cert-tile {
+    grid-template-columns: 1fr;
+  }
+  .award-copy {
+    gap: 0.65rem;
+  }
+}
+/* Apply the teal colour theme. */
+.teal {
+  --void: #041d22;
+  --cyan: #76ffca;
+  --line: #478978;
+  --dim: #c0dad5;
+}
+.teal body {
+  background:
+    radial-gradient(ellipse at top right, #12545a, transparent 60%), #041d22;
+}
+.teal
+  :is(
+    header.glass,
+    .panel,
+    .acc,
+    .pc-card,
+    #contact,
+    .console,
+    #prefs,
+    .cert-tile
+  ) {
+  background: #092c32;
+}
+.teal .glass nav a.act {
+  background: var(--cyan);
+}
+/* Increase contrast for text, controls and keyboard focus. */
+.contrast {
+  --dim: white;
+  --ice: white;
+  --line: #c5e9ff;
+  --cyan: #84ffff;
+}
+.contrast body,
+.contrast
+  :is(
+    header.glass,
+    .panel,
+    .acc,
+    .pc-card,
+    #contact,
+    .console,
+    #prefs,
+    .cert-tile,
+    .pc-btn:not([aria-pressed="true"])
+  ) {
+  background: #000;
+  color: #fff;
+}
+.contrast
+  :is(
+    p,
+    small,
+    .pc-copy > span,
+    .hero .sub,
+    .acc-h .t small,
+    .fact p,
+    .hint,
+    footer
+  ) {
+  color: #fff !important;
+}
+.contrast :is(button, a):focus-visible {
+  outline: 3px solid #ffed63 !important;
+}
+/* Limit animations and transitions when reduced motion is selected. */
+.reduced,
+.reduced *,
+.reduced *::before,
+.reduced *::after {
+  scroll-behavior: auto !important;
+  transition: none !important;
+  animation: none !important;
+}
+.reduced .name {
+  clip-path: none;
+}
+.reduced :is(#boot, #tr, .scroll-link svg, .starfield) {
+  display: none;
+}
+.reading {
+  --dim: #dbe4f5;
+  --ice: #fff;
+}
+/* Simplify the page for reading mode. */
+.reading body {
+  background: #090f22;
+  font-size: 17px;
+  line-height: 1.78;
+}
+.reading.contrast body {
+  background: #000;
+}
+.reading
+  :is(
+    .sculpt,
+    .tide,
+    .focus-line,
+    .scroll-link,
+    .starfield,
+    .matrix-layer,
+    .exit-orbit
+  ) {
+  display: none;
+}
+.reading #hero {
+  display: block;
+  min-height: auto;
+}
+.reading #hero .intro {
+  max-width: 48rem;
+  margin: auto;
+}
+.reading .name {
+  background: none;
+  color: var(--ice);
+  -webkit-text-fill-color: currentColor;
+}
+.reading :is(p, li, small, .pc-copy > span) {
+  line-height: 1.75;
+}
+.reading :is(.lead, .sub, .fact p, .pc-copy > span) {
+  color: var(--dim);
+}
+.reading *,
+.reading *::before,
+.reading *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+}
+.reading .panel,
+.reading .acc,
+.reading .pc-card {
+  background: #101a32;
+}
+.reading .ui-show .ui-side {
+  display: none;
+}
+.reading .ui-show {
+  grid-template-columns: 1fr;
+}
+.reading .pc-phone {
+  transform: none !important;
+}
+.reading #hero .btns .cta,
+.reduced .card {
+  transform: none !important;
+}
+/* Hide the waves when background animation is off. */
+.no-network .tide {
+  display: none;
+}
+#prefs {
+  width: min(354px, 90vw);
+  text-align: left;
+  white-space: normal;
+  font: 15px/1.35 system-ui;
+  color: var(--ice);
+}
+/* Format the Settings headings and switches. */
+#prefs h3 {
+  font: 600 12px/1.5 monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--cyan);
+  border-top: 1px solid var(--line);
+  margin: 12px 0 4px;
+  padding-top: 12px;
+}
+#prefs label {
+  padding: 6px 0;
+}
+#prefs small {
+  display: block;
+  font-size: 13px;
+  color: #c3cdec;
+  margin-top: 2px;
+}
+#prefs input {
+  flex: none;
+}
+#prefs label:has(:disabled) {
+  opacity: 0.82;
+}
+#shape-name {
+  font: 600 15px/1.45 system-ui;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+#shape-description {
+  color: var(--ice);
+  display: block;
+  min-height: 3em;
+  line-height: 1.5;
+  max-width: 36ch;
+  margin: auto;
+}
+#shape-hint {
+  font-size: 13px;
+}
+/* Align the featured projects and About Me preview on Home. */
+#featured,
+#intro-about {
+  max-width: 1220px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 80px;
+}
+.section-head,
+#intro-about {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.section-head {
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+#m-home :is(#featured, #intro-about) h2,
+.nv-story h2 {
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  margin: 0;
+  line-height: 1.35;
+}
+#intro-about {
+  justify-content: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+#intro-about img {
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 6px 38px;
+}
+#intro-about p,
+.nv-story p {
+  max-width: 60ch;
+  line-height: 1.8;
+  margin: 1rem 0 1.5rem;
+}
+#intro-about a,
+.section-head a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+#intro-about a:hover,
+.section-head a:hover {
+  text-decoration: underline;
+}
+/* Arrange the technology labels and Quick Preview prompt. */
+.stack-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0.4rem 0;
+}
+.stack-tags span {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 4px 9px;
+  font: 13px/1.35 system-ui;
+  color: var(--cyan);
+  background: #45d6ff0a;
+}
+.quick {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 4;
+  background: #020822aa;
+  color: white;
+  font: 600 16px system-ui;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.cover:is(:hover, :focus-visible) .quick {
+  opacity: 1;
+}
+/* Lay out the NutriVision case study and video. */
+.nv-story h2 {
+  margin: 2.8rem 0 1rem;
+}
+.nv-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.nv-pair > div,
+#nv-device {
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid var(--line);
+  background: #435eb312;
+  border-radius: 18px;
+}
+.nv-pair h3 {
+  color: var(--cyan);
+  margin: 0;
+}
+.nv-pair p {
+  margin-bottom: 0;
+}
+.nv-story .vid {
+  width: 100%;
+  max-height: 70vh;
+}
+/* Stack the content on small screens. */
+@media (max-width: 680px) {
+  #intro-about {
+    flex-direction: column;
+    text-align: center;
+  }
+  .section-head {
+    gap: 10px;
+  }
+  .nv-pair {
+    grid-template-columns: 1fr;
+  }
+  .rows .stack-tags {
+    display: none;
+  }
+  #prefs {
+    max-height: calc(100dvh - 145px);
+  }
+}

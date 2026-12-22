@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+  <!-- Set the page title, mobile viewport, fonts and stylesheets. -->
+  <head>
+    <meta charset="utf-8" />
+    <title>My Projects | Muhammad Hanif</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;600&family=IBM+Plex+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Check whether the visitor arrived through a page transition. -->
+    <script>
+      try {
+        if (sessionStorage.getItem("tr") === "1") {
+          document.documentElement.classList.add("arr");
+          sessionStorage.removeItem("tr");
+        }
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="extras.css" />
+    <link rel="stylesheet" href="projects-ui.css" />
+    <link rel="stylesheet" href="technology.css" />
+    <link rel="stylesheet" href="preferences.css" />
+    <!-- Load saved settings before the page appears. -->
+    <script src="preferences.js"></script>
+  <link rel="stylesheet" href="dock.css"></head>
+  <body>
+    <!-- Show the HA mark during transitions between pages. -->
+    <div id="tr">
+      <span></span><span></span><span></span><span></span><span></span
+      ><span></span><span></span
+      ><svg class="lg" viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="lgS" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f4f6fa" />
+            <stop offset="1" stop-color="#7d8594" />
+          </linearGradient>
+          <linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#36d1ff" />
+            <stop offset="1" stop-color="#0a5cff" />
+          </linearGradient>
+        </defs>
+        <path
+          class="arc"
+          pathLength="1"
+          d="M37.6 136.0A72 72 0 0 1 106.3 28.3"
+          fill="none"
+          stroke="url(#lgS)"
+          stroke-width="9"
+          stroke-linecap="round"
+        />
+        <path
+          class="arc"
+          pathLength="1"
+          d="M118.6 30.5A72 72 0 0 1 87.5 170.9"
+          fill="none"
+          stroke="url(#lgB)"
+          stroke-width="9"
+          stroke-linecap="round"
+        />
+        <path
+          class="arc"
+          pathLength="1"
+          d="M73.0 166.8A72 72 0 0 1 44.8 146.3"
+          fill="none"
+          stroke="url(#lgS)"
+          stroke-width="5"
+          stroke-linecap="round"
+        />
+        <g class="lt" fill="none" stroke="url(#lgS)" stroke-width="12">
+          <path d="M58 78V122M88 78V122M58 100H88" />
+          <path
+            d="M98 122L121 78L144 122M107 108H135"
+            stroke-linejoin="miter"
+          />
+        </g>
+      </svg>
+    </div>
+    <!-- Provide the canvas where script.js draws the background network. -->
+    <canvas id="net" aria-hidden="true"></canvas>
+    <!-- Keep the brand and main navigation accessible as the page scrolls. -->
+    <header class="glass" id="top">
+      <!-- Link the HA logo to the Home page. -->
+      <a class="brand" href="index.html" aria-label="Home"
+        ><svg class="hl" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="hS" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f4f6fa" />
+              <stop offset="1" stop-color="#7d8594" />
+            </linearGradient>
+            <linearGradient id="hB" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#36d1ff" />
+              <stop offset="1" stop-color="#0a5cff" />
+            </linearGradient>
+          </defs>
+<!-- Group the arcs so they rotate without moving the letters. -->
+<g class="ha-ring">
+          <path
+            class=""
+            pathLength="1"
+            d="M37.6 136.0A72 72 0 0 1 106.3 28.3"
+            fill="none"
+            stroke="url(#hS)"
+            stroke-width="9"
+            stroke-linecap="round"
+          />
+          <path
+            class=""
+            pathLength="1"
+            d="M118.6 30.5A72 72 0 0 1 87.5 170.9"
+            fill="none"
+            stroke="url(#hB)"
+            stroke-width="9"
+            stroke-linecap="round"
+          />
+          <path
+            class=""
+            pathLength="1"
+            d="M73.0 166.8A72 72 0 0 1 44.8 146.3"
+            fill="none"
+            stroke="url(#hS)"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+          </g><g class="lt" fill="none" stroke="url(#hS)" stroke-width="12">
+            <path d="M58 78V122M88 78V122M58 100H88" />
+            <path
+              d="M98 122L121 78L144 122M107 108H135"
+              stroke-linejoin="miter"
+            />
+          </g></svg
+      ></a>
+      <!-- Link to Home, Projects, About and Contact. The act class marks the active link. -->
+      <nav aria-label="Main menu">
+        <a href="index.html" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span class="lb">Home</span></a
+        ><a href="projects.html" class="act" aria-label="Projects"
+          ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/></svg><span class="lb">Projects</span></a
+        ><a href="about.html" aria-label="About"
+          ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0Z"/></svg><span class="lb">About</span></a
+        ><a href="index.html#contact" aria-label="Contact"
+          ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 7l9 7 9-7"/></svg><span class="lb">Contact</span></a
+        >
+      </nav>
+    </header>
+    <!-- Group the project content for this page. -->
+    <main id="m-projects">
+      <section>
+        <h2>My Projects</h2>
+        <p class="lead">
+          A collection of my work in web development, artificial intelligence
+          and interface design.
+        </p>
+        <!-- Switch between the grid and list layouts. -->
+        <div class="pc-bar">
+          <span>03 PROJECTS</span><button class="pc-btn">Grid view</button
+          ><button class="pc-btn">List view</button>
+        </div>
+        <!-- Group the project cards for the gallery and layout controls. -->
+        <div class="pc-deck">
+          <!-- Show the cover, summary and details link for Fruit Recognition System. -->
+          <article class="pc-card proj">
+            <button
+              class="cover cover-0"
+              aria-label="Preview Fruit Recognition System screenshots"
+            >
+              <span class="mini-laptop"
+                ><img src="projects/fyp-home.jpg" alt="" /></span
+              ><span class="quick">Quick Preview</span
+              ><span class="preview-icon" aria-hidden="true">⤢</span>
+            </button>
+            <div class="pc-copy">
+              <small>01 / AI & Machine Learning</small
+              ><strong>Fruit Recognition System</strong
+              ><span
+                >Identify nine types of fruit from a photo using a CNN and
+                Flask.</span
+              >
+              <div class="stack-tags">
+                <span>Python</span><span>Flask</span><span>TensorFlow</span>
+              </div>
+              <a class="details-link" href="projects/fruit-recognition.html"
+                >Project Details →</a
+              >
+            </div>
+            <!-- Store the full screenshot list for the preview gallery. -->
+            <div hidden class="pc-assets">
+              <img
+                src="projects/fyp-home.jpg"
+                alt="Home page"
+                loading="lazy"
+              /><img
+                src="projects/fyp-about.jpg"
+                alt="About page: types of fruit"
+                loading="lazy"
+              /><img
+                src="projects/fyp-info.jpg"
+                alt="More information page"
+                loading="lazy"
+              /><img
+                src="projects/fyp-subscribe.jpg"
+                alt="Subscribe page"
+                loading="lazy"
+              /><img
+                src="projects/fyp-recognition.jpg"
+                alt="Recognition page: upload and recognise"
+                loading="lazy"
+              /><img
+                src="projects/fyp-architecture.jpg"
+                alt="System architecture"
+                loading="lazy"
+              /><img
+                src="projects/fyp-accuracy.jpg"
+                alt="Training and validation accuracy"
+                loading="lazy"
+              /><img
+                src="projects/fyp-dataset.jpg"
+                alt="Fruits-360 dataset on Kaggle"
+                loading="lazy"
+              />
+            </div>
+          </article>
+          <!-- Show the cover, summary and details link for JobAlley. -->
+          <article class="pc-card proj">
+            <button
+              class="cover cover-1"
+              aria-label="Preview JobAlley screenshots"
+            >
+              <span class="mini-laptop"
+                ><img src="projects/joballey-home.jpg" alt="" /></span
+              ><span class="quick">Quick Preview</span
+              ><span class="preview-icon" aria-hidden="true">⤢</span>
+            </button>
+            <div class="pc-copy">
+              <small>02 / Web-Based Management System</small><strong>JobAlley</strong
+              ><span
+                >Connect UiTM alumni with employers through a searchable job
+                portal.</span
+              >
+              <div class="stack-tags"><span>WordPress</span></div>
+              <a class="details-link" href="projects/joballey.html"
+                >Project Details →</a
+              >
+            </div>
+            <!-- Store the full screenshot list for the preview gallery. -->
+            <div hidden class="pc-assets">
+              <img
+                src="projects/joballey-home.jpg"
+                alt="Home page"
+                loading="lazy"
+              /><img
+                src="projects/joballey-jobs.jpg"
+                alt="Browse jobs and featured jobs"
+                loading="lazy"
+              /><img
+                src="projects/joballey-about.jpg"
+                alt="About page"
+                loading="lazy"
+              /><img
+                src="projects/joballey-contact.jpg"
+                alt="Contact page"
+                loading="lazy"
+              /><img
+                src="projects/joballey-register.jpg"
+                alt="Employer registration"
+                loading="lazy"
+              /><img
+                src="projects/joballey-search.jpg"
+                alt="Job search and filters"
+                loading="lazy"
+              /><img
+                src="projects/joballey-postjob-1.jpg"
+                alt="Post a job form: details"
+                loading="lazy"
+              /><img
+                src="projects/joballey-postjob-2.jpg"
+                alt="Post a job form: company and logo"
+                loading="lazy"
+              /><img
+                src="projects/joballey-preview.jpg"
+                alt="Job preview before submitting"
+                loading="lazy"
+              /><img
+                src="projects/joballey-admin.jpg"
+                alt="Admin approval list"
+                loading="lazy"
+              /><img
+                src="projects/joballey-context.jpg"
+                alt="Context diagram"
+                loading="lazy"
+              /><img
+                src="projects/joballey-dfd.jpg"
+                alt="Data flow diagram"
+                loading="lazy"
+              /><img
+                src="projects/joballey-erd.jpg"
+                alt="Entity relationship diagram"
+                loading="lazy"
+              />
+            </div>
+          </article>
+          <!-- Show the cover, summary and details link for NutriVision. -->
+          <article class="pc-card proj">
+            <button
+              class="cover cover-2"
+              aria-label="Preview NutriVision screenshots"
+            >
+              <img class="mini-iphone" src="projects/nv-home.jpg" alt="" /><img
+                class="mini-iphone"
+                src="projects/nv-scan.jpg"
+                alt=""
+              /><img
+                class="mini-iphone"
+                src="projects/nv-stats.jpg"
+                alt=""
+              /><span class="quick">Quick Preview</span
+              ><span class="preview-icon" aria-hidden="true">⤢</span>
+            </button>
+            <div class="pc-copy">
+              <small>03 / Mobile App Development</small><strong>NutriVision</strong
+              ><span
+                >Scan a meal and track nutrition goals in an iOS
+                prototype.</span
+              >
+              <div class="stack-tags"><span>Figma</span><span>iOS</span></div>
+              <a class="details-link" href="projects/nutrivision.html"
+                >Project Details →</a
+              >
+            </div>
+            <!-- Store the full screenshot list for the preview gallery. -->
+            <div hidden class="pc-assets">
+              <img src="projects/nv-home.jpg" alt="Home" loading="lazy" /><img
+                src="projects/nv-scan.jpg"
+                alt="Food scanner"
+                loading="lazy"
+              /><img
+                src="projects/nv-stats.jpg"
+                alt="Progress"
+                loading="lazy"
+              /><img
+                src="projects/nv-profile.jpg"
+                alt="Profile"
+                loading="lazy"
+              />
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <!-- Show the copyright notice and a shortcut to the top of the page. -->
+    <footer>
+      <div>
+        © 2026 Muhammad Hanif bin Adnan<br /><small
+          >Designed and built in Malaysia.</small
+        >
+      </div>
+      <button class="top-link" type="button">Back to Top ↑</button>
+    </footer>
+    <!-- Enable shared interactions such as the cursor and expandable panels. -->
+    <script src="script.js"></script>
+    <!-- Enable the animated logo, navigation and optional terminal. -->
+    <script src="extras.js"></script>
+    <!-- Enable project previews, screenshot controls and detail tabs. -->
+    <script src="projects-ui.js"></script>
+  </body>
+</html>
